@@ -296,7 +296,10 @@ export function ContactView() {
 
     const newErrors: { [key: string]: boolean } = {};
     for (const field of requiredFields) {
-      if (!formData[field] || formData[field].trim() === '') {
+      if (
+        !formData[field] ||
+        (typeof formData[field] === 'string' && formData[field].trim() === '')
+      ) {
         newErrors[field] = true;
       }
     }
